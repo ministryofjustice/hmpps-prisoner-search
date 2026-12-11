@@ -17,7 +17,7 @@ generic-service:
     API_BASE_URL_COMPLEXITY_OF_NEED: "https://complexity-of-need-staging.hmpps.service.justice.gov.uk"
     API_BASE_URL_PRISON_REGISTER: https://prison-register-dev.hmpps.service.justice.gov.uk
     API_BASE_URL_CSRA: https://cell-sharing-risk-assessment-api-dev.hmpps.service.justice.gov.uk
-    # Take the CSRA from the CSRA service rather than Prison API (MAPA-517). Off elsewhere for now.
+    # Take the CSRA from the CSRA service rather than Prison API (MAPA-517).
     CSRA_FROM_CSRA_API: "true"
     INDEX_BUILD_COMPLETE_THRESHOLD: 500000
     DIFF_HOST: "https://prisoner-search-dev.prison.service.justice.gov.uk"
