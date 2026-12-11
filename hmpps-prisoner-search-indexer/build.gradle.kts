@@ -12,7 +12,7 @@ import kotlin.io.path.Path as KotlinPath
 
 plugins {
   id("uk.gov.justice.hmpps.gradle-spring-boot")
-  id("org.openapi.generator") version "7.27.0"
+  id("org.openapi.generator") version "7.28.0"
   kotlin("plugin.spring")
   kotlin("plugin.jpa") version "2.4.21"
 }
@@ -35,7 +35,7 @@ configurations["testSmokeImplementation"].extendsFrom(configurations["testImplem
 dependencies {
   implementation("uk.gov.justice.service.hmpps:hmpps-kotlin-spring-boot-starter:3.1.0")
 
-  implementation("org.opensearch.client:spring-data-opensearch-starter:3.1.5")
+  implementation("org.opensearch.client:spring-data-opensearch-starter:3.2.0")
   constraints {
     implementation("com.github.luben:zstd-jni:1.5.7-14") {
       because("OpenSearch 3.1.4 depends on zstd-jni 1.5.6-1 which has CVE-2026-87823 and other CVEs")
@@ -49,11 +49,7 @@ dependencies {
   implementation("org.springframework.boot:spring-boot-starter-flyway")
   implementation("org.springframework.data:spring-data-elasticsearch")
   implementation("org.springframework.boot:spring-boot-jackson2")
-  implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.0")
-  // Temporarily pin swagger-ui for dompurify issues CVE-2026-11680(2-4)
-  constraints {
-    implementation("org.webjars:swagger-ui:5.34.1")
-  }
+  implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1")
 
   implementation("uk.gov.justice.service.hmpps:hmpps-sqs-spring-boot-starter:7.6.0")
   // Leaving at version to match App Insights https://github.com/microsoft/ApplicationInsights-Java/blob/<version>/dependencyManagement/build.gradle.kts#L16
@@ -62,7 +58,7 @@ dependencies {
   implementation("org.jetbrains.kotlinx:kotlinx-coroutines-reactor")
   implementation("org.jetbrains.kotlinx:kotlinx-coroutines-jdk8")
   implementation("org.jetbrains.kotlinx:kotlinx-coroutines-jdk9")
-  implementation("org.awaitility:awaitility-kotlin:4.3.0")
+  implementation("org.awaitility:awaitility-kotlin:4.4.0")
   implementation("com.github.ben-manes.caffeine:caffeine:3.3.1")
 
   implementation(project(":common"))
@@ -73,9 +69,6 @@ dependencies {
   testImplementation("uk.gov.justice.service.hmpps:hmpps-kotlin-spring-boot-starter-test:3.1.0")
   testImplementation("org.springframework.boot:spring-boot-starter-webflux-test")
   testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
-  testImplementation("io.swagger.parser.v3:swagger-parser:2.1.49") {
-    exclude(group = "io.swagger.core.v3")
-  }
   testImplementation("io.swagger.core.v3:swagger-core-jakarta:2.2.56")
   testImplementation("org.wiremock:wiremock-standalone:3.13.2")
   testImplementation("io.opentelemetry:opentelemetry-sdk-testing")
