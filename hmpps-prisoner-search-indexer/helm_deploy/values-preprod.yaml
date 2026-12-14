@@ -15,6 +15,7 @@ generic-service:
     API_BASE_URL_ALERTS: "https://alerts-api-preprod.hmpps.service.justice.gov.uk"
     API_BASE_URL_COMPLEXITY_OF_NEED: "https://complexity-of-need-preprod.hmpps.service.justice.gov.uk"
     API_BASE_URL_PRISON_REGISTER: https://prison-register-preprod.hmpps.service.justice.gov.uk
+    API_BASE_URL_CSRA: https://cell-sharing-risk-assessment-api-preprod.hmpps.service.justice.gov.uk
     # Take the CSRA from the CSRA service rather than Prison API (MAPA-517).
     CSRA_FROM_CSRA_API: "true"
     DIFF_HOST: "https://prisoner-search-preprod.prison.service.justice.gov.uk"
