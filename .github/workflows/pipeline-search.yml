@@ -89,6 +89,7 @@ jobs:
       artifact-name: 'hmpps-prisoner-search'
       upload-build-artifacts: ${{ github.ref == 'refs/heads/main' }}
       java-version: "25"
+      test-report-continue-on-error: true
     needs:
       - app_version
       - changes
@@ -102,6 +103,7 @@ jobs:
       build-dir: 'common/build'
       artifact-name: 'common'
       java-version: "25"
+      test-report-continue-on-error: true
     needs: changes
   check: # This job does nothing and is only used for the branch protection
     name: Checks for search
@@ -119,9 +121,11 @@ jobs:
     if: github.ref == 'refs/heads/main'
     uses: ministryofjustice/hmpps-github-actions/.github/workflows/docker_build.yml@v2 # WORKFLOW_VERSION
     needs:
+      - app_version
       - gradle_verify
       - gradle_common_verify
     with:
+      image_version: ${{ needs.app_version.outputs.version }}
       docker_registry: 'ghcr.io'
       registry_org: 'ministryofjustice'
       additional_docker_tag: ""
