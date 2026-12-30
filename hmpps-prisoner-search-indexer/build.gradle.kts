@@ -14,7 +14,7 @@ plugins {
   id("uk.gov.justice.hmpps.gradle-spring-boot")
   id("org.openapi.generator") version "7.28.0"
   kotlin("plugin.spring")
-  kotlin("plugin.jpa") version "2.4.21"
+  kotlin("plugin.jpa") version "2.5.0"
 }
 
 dependencyCheck {
@@ -51,14 +51,14 @@ dependencies {
   implementation("org.springframework.boot:spring-boot-jackson2")
   implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1")
 
-  implementation("uk.gov.justice.service.hmpps:hmpps-sqs-spring-boot-starter:7.6.0")
+  implementation("uk.gov.justice.service.hmpps:hmpps-sqs-spring-boot-starter:7.7.0")
   // Leaving at version to match App Insights https://github.com/microsoft/ApplicationInsights-Java/blob/<version>/dependencyManagement/build.gradle.kts#L16
-  implementation("io.opentelemetry.instrumentation:opentelemetry-instrumentation-annotations:2.31.1")
+  implementation("io.opentelemetry.instrumentation:opentelemetry-instrumentation-annotations:2.34.0")
 
   implementation("org.jetbrains.kotlinx:kotlinx-coroutines-reactor")
   implementation("org.jetbrains.kotlinx:kotlinx-coroutines-jdk8")
   implementation("org.jetbrains.kotlinx:kotlinx-coroutines-jdk9")
-  implementation("org.awaitility:awaitility-kotlin:4.4.0")
+  implementation("org.awaitility:awaitility-kotlin:4.4.1")
   implementation("com.github.ben-manes.caffeine:caffeine:3.3.1")
 
   implementation(project(":common"))
@@ -70,7 +70,7 @@ dependencies {
   testImplementation("org.springframework.boot:spring-boot-starter-webflux-test")
   testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
   testImplementation("io.swagger.core.v3:swagger-core-jakarta:2.2.56")
-  testImplementation("org.wiremock:wiremock-standalone:3.13.2")
+  testImplementation("org.wiremock:wiremock-standalone:3.13.3")
   testImplementation("io.opentelemetry:opentelemetry-sdk-testing")
   testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test")
   testImplementation("net.javacrumbs.json-unit:json-unit-assertj:6.4.1")

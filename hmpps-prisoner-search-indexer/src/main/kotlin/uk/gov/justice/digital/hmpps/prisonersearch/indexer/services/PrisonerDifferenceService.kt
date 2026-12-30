@@ -93,9 +93,11 @@ class PrisonerDifferenceService(
     prisoner: Prisoner,
   ): List<Diff<Prisoner>> {
     previousPrisonerSnapshot?.also {
-      val differences = DiffBuilder(it, prisoner, ToStringStyle.JSON_STYLE).apply {
+      val differences = DiffBuilder.builder<Prisoner>().setLeft(it).setRight(prisoner).setStyle(ToStringStyle.JSON_STYLE).build().apply {
         Prisoner::class.members
           .filterNot { exemptedMethods.contains(it.name) }
+          // kotlin-reflect member order is not guaranteed (changed to declaration order in Kotlin 2.5)
+          .sortedBy { it.name }
           .forEach { property ->
             append(
               property.name,

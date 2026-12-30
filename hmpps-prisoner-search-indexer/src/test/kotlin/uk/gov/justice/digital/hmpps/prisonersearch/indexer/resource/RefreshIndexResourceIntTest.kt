@@ -76,7 +76,9 @@ class RefreshIndexResourceIntTest : IntegrationTestBase() {
         .exchange()
         .expectStatus().isAccepted
 
-      await untilCallTo { indexSqsClient.countAllMessagesOnQueue(indexQueueUrl).get() } matches { it!! > 0 }
+      await untilAsserted {
+        verify(prisonerSynchroniserService, times(2)).refreshAndReportDiffs(any(), eq(true))
+      }
       await untilCallTo { indexSqsClient.countAllMessagesOnQueue(indexQueueUrl).get() } matches { it == 0 }
 
       verifyNoInteractions(telemetryClient)
@@ -254,7 +256,9 @@ class RefreshIndexResourceIntTest : IntegrationTestBase() {
         .exchange()
         .expectStatus().isAccepted
 
-      await untilCallTo { indexSqsClient.countAllMessagesOnQueue(indexQueueUrl).get() } matches { it!! > 0 }
+      await untilAsserted {
+        verify(prisonerSynchroniserService, times(2)).refreshAndReportDiffs(any(), eq(true))
+      }
       await untilCallTo { indexSqsClient.countAllMessagesOnQueue(indexQueueUrl).get() } matches { it == 0 }
 
       verifyNoInteractions(telemetryClient)
