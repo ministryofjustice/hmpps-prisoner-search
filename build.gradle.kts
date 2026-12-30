@@ -1,4 +1,4 @@
 plugins {
-    id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.7" apply false
+    id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.2.0" apply false
     kotlin("plugin.spring") version "2.5.0" apply false
 }
